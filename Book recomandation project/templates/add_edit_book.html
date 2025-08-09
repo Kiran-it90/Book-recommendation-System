@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}{{ action }} Book{% endblock %}
+{% block content %}
+<h2>{{ action }} Book</h2>
+<form method="POST" action="">
+    <div class="mb-3">
+        <label for="title" class="form-label">Title:</label>
+        <input type="text" id="title" name="title" class="form-control" value="{{ book.title if book else '' }}" required />
+    </div>
+    <div class="mb-3">
+        <label for="author" class="form-label">Author:</label>
+        <input type="text" id="author" name="author" class="form-control" value="{{ book.author if book else '' }}" required />
+    </div>
+    <div class="mb-3">
+        <label for="genre" class="form-label">Genre:</label>
+        <select id="genre" name="genre" class="form-select" required>
+            <option value="">Select genre</option>
+            {% for g in genres %}
+            <option value="{{ g }}" {% if book and book.genre == g %}selected{% endif %}>{{ g }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="mb-3">
+        <label for="description" class="form-label">Description:</label>
+        <textarea id="description" name="description" class="form-control" rows="4">{{ book.description if book else '' }}</textarea>
+    </div>
+    <button type="submit" class="btn btn-primary">{{ action }} Book</button>
+    <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Cancel</a>
+</form>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}Home - Book Recommendation{% endblock %}
+{% block content %}
+<h2>Book Recommendations</h2>
+<form method="GET" action="{{ url_for('home') }}" class="mb-3">
+    <label for="genre" class="form-label">Filter by Genre:</label>
+    <select name="genre" id="genre" class="form-select" onchange="this.form.submit()">
+        <option value="">All Genres</option>
+        {% for g in genres %}
+            <option value="{{ g }}" {% if request.args.get('genre') == g %}selected{% endif %}>{{ g }}</option>
+        {% endfor %}
+    </select>
+</form>
+
+<div class="row">
+    {% for book in books %}
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">{{ book.title }}</h5>
+                <h6 class="card-subtitle mb-2 text-muted">{{ book.author }}</h6>
+                <p class="card-text"><strong>Genre:</strong> {{ book.genre }}</p>
+                <p class="card-text">{{ book.description[:100] }}...</p>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <p>No books found.</p>
+    {% endfor %}
+</div>
+{% endblock %}
